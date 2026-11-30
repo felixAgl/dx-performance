@@ -30,7 +30,7 @@
 /* Hero */
 .hero {
   position: relative; min-height: 760px; display: flex; align-items: flex-end; isolation: isolate;
-  background: url(/brand/photo-0.jpg) center 30% / cover;
+  background: var(--photo) center 30% / cover;
 }
 .hero::after {
   content: ''; position: absolute; inset: 0; z-index: 1; pointer-events: none;
@@ -72,7 +72,7 @@
 .preview em { font: 400 17px var(--font-serif); font-style: normal; color: var(--text); }
 
 /* 02 Story */
-.story { background: linear-gradient(90deg, #050505 0%, rgba(5, 5, 5, 0.86) 55%, rgba(5, 5, 5, 0.55) 100%), url(/brand/photo-2.jpg) right center / cover; }
+.story { background: linear-gradient(90deg, #050505 0%, rgba(5, 5, 5, 0.86) 55%, rgba(5, 5, 5, 0.55) 100%), var(--photo) right center / cover; }
 .story-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr)); gap: 64px; align-items: center; }
 .portrait { min-height: 560px; }
 .stats { margin: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; padding-top: 12px; border-top: 1px solid rgba(255, 255, 255, 0.14); }
@@ -99,7 +99,7 @@
 .plan-btn { font-weight: 600; }
 
 /* CTA */
-.cta { padding: 112px var(--gutter); background: linear-gradient(rgba(0, 74, 173, 0.88), rgba(0, 74, 173, 0.88)), url(/brand/photo-3.jpg) center / cover; }
+.cta { padding: 112px var(--gutter); background: linear-gradient(rgba(0, 74, 173, 0.88), rgba(0, 74, 173, 0.88)), var(--photo) center / cover; }
 .cta-inner { max-width: 960px; margin: 0 auto; display: flex; flex-direction: column; align-items: center; gap: 28px; text-align: center; }
 .cta-inner img { height: 96px; width: auto; }
 .cta-title { margin: 0; font: 400 clamp(40px, 6vw, 80px) / 1 var(--font-display); color: #fff; }

@@ -2,7 +2,7 @@
 <header class="nav">
   <nav class="nav-inner" aria-label="Principal">
     <a href="#inicio" class="brand">
-      <img src="/brand/dx-1.png" [alt]="site.brandName" height="38" />
+      <img src="brand/dx-1.png" [alt]="site.brandName" height="38" />
       <span class="brand-name">{{ site.brandName }}</span>
     </a>
     <div class="nav-links">
@@ -16,7 +16,7 @@
 
 <main>
   <!-- HERO -->
-  <section id="inicio" class="hero">
+  <section id="inicio" class="hero" style="--photo: url(brand/photo-0.jpg)">
     <app-media-slot class="hero-media" [src]="site.media.heroVideo" alt="" />
     <div class="hero-inner">
       <p class="eyebrow">{{ site.hero.eyebrow }}</p>
@@ -79,7 +79,7 @@
   </section>
 
   <!-- 02 HISTORIA -->
-  <section id="historia" class="section story">
+  <section id="historia" class="section story" style="--photo: url(brand/photo-2.jpg)">
     <div class="container story-grid" appReveal>
       <app-media-slot class="portrait" [src]="site.media.portrait" alt="Retrato de Xiomara Rios" icon="image" label="Placeholder · retrato de Xiomara — vertical 4:5" />
       <div class="stack-md">
@@ -148,9 +148,9 @@
   </section>
 
   <!-- CTA FINAL -->
-  <section class="cta">
+  <section class="cta" style="--photo: url(brand/photo-3.jpg)">
     <div class="cta-inner" appReveal>
-      <img src="/brand/dx-1.png" alt="" height="96" />
+      <img src="brand/dx-1.png" alt="" height="96" />
       <h2 class="cta-title">{{ site.cta.title }}</h2>
       <p class="cta-lead">{{ site.cta.lead }}</p>
       <a [href]="greetingUrl" target="_blank" rel="noopener" class="btn btn-light">
@@ -165,7 +165,7 @@
 <footer class="footer">
   <div class="footer-inner">
     <div class="footer-brand">
-      <img src="/brand/dx-1.png" [alt]="site.brandName" height="30" />
+      <img src="brand/dx-1.png" [alt]="site.brandName" height="30" />
       <span>© {{ year }} {{ site.brandName }} · {{ site.coachName }}</span>
     </div>
     <div class="footer-links">
