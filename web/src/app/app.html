@@ -1,0 +1,180 @@
+<!-- NAV -->
+<header class="nav">
+  <nav class="nav-inner" aria-label="Principal">
+    <a href="#inicio" class="brand">
+      <img src="/brand/dx-1.png" [alt]="site.brandName" height="38" />
+      <span class="brand-name">{{ site.brandName }}</span>
+    </a>
+    <div class="nav-links">
+      <a href="#conocerte" class="nav-link">Conócete</a>
+      <a href="#historia" class="nav-link">Mi historia</a>
+      <a href="#planes" class="nav-link">Planes</a>
+      <a href="#conocerte" class="btn btn-primary btn-sm">Empieza hoy</a>
+    </div>
+  </nav>
+</header>
+
+<main>
+  <!-- HERO -->
+  <section id="inicio" class="hero">
+    <app-media-slot class="hero-media" [src]="site.media.heroVideo" alt="" />
+    <div class="hero-inner">
+      <p class="eyebrow">{{ site.hero.eyebrow }}</p>
+      <h1 class="hero-title">Xiomara<br />Rios</h1>
+      <p class="hero-lead">{{ site.hero.lead }}</p>
+      <div class="row">
+        <a href="#conocerte" class="btn btn-primary">Quiero empezar</a>
+        <a href="#planes" class="btn btn-outline">Ver planes</a>
+      </div>
+      @if (!site.media.heroVideo) {
+        <app-media-slot [chip]="true" icon="play" label="Placeholder · video de fondo del hero (reel 10–15 s)" />
+      }
+    </div>
+  </section>
+
+  <!-- 01 CONOCERTE -->
+  <section id="conocerte" class="section">
+    <div class="container stack-lg">
+      <div class="head" appReveal>
+        <p class="eyebrow">{{ site.discover.eyebrow }}</p>
+        <h2 class="h2">{{ site.discover.title }}</h2>
+        <p class="lead">{{ site.discover.lead }}</p>
+      </div>
+
+      <div class="goals" role="group" aria-label="Tu objetivo" appReveal>
+        @for (g of site.discover.goals; track g.id) {
+          <button type="button" class="goal" [attr.aria-pressed]="goalId() === g.id" (click)="goalId.set(g.id)">
+            <span class="goal-num">{{ g.num }}</span>
+            <span class="goal-title">{{ g.title }}</span>
+            <span class="goal-desc">{{ g.desc }}</span>
+          </button>
+        }
+      </div>
+
+      <div class="stack-sm" appReveal>
+        <p class="label">¿Hace cuánto entrenas?</p>
+        <div class="row row-sm" role="group" aria-label="Tiempo entrenando">
+          @for (l of site.discover.levels; track l.id) {
+            <button type="button" class="chip" [attr.aria-pressed]="levelId() === l.id" (click)="levelId.set(l.id)">
+              {{ l.label }}
+            </button>
+          }
+        </div>
+      </div>
+
+      <div class="name-row" appReveal>
+        <div class="field">
+          <label for="nombre" class="label">Tu nombre (opcional)</label>
+          <input id="nombre" type="text" placeholder="Ej. Laura" autocomplete="given-name" [value]="name()" (input)="onName($event)" />
+        </div>
+        <a [href]="introUrl()" target="_blank" rel="noopener" class="btn btn-primary">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.3 7.5L3 21l2-5.6A8.4 8.4 0 1 1 21 11.5z"></path></svg>
+          Hablemos por WhatsApp
+        </a>
+      </div>
+      <p class="preview" aria-live="polite">
+        Mensaje que te llegará listo: <em>“{{ introMessage() }}”</em>
+      </p>
+    </div>
+  </section>
+
+  <!-- 02 HISTORIA -->
+  <section id="historia" class="section story">
+    <div class="container story-grid" appReveal>
+      <app-media-slot class="portrait" [src]="site.media.portrait" alt="Retrato de Xiomara Rios" icon="image" label="Placeholder · retrato de Xiomara — vertical 4:5" />
+      <div class="stack-md">
+        <p class="eyebrow">{{ site.story.eyebrow }}</p>
+        <h2 class="h2">{{ site.story.title }}</h2>
+        <p class="body">
+          Soy de <strong>{{ site.story.origin }}</strong> y entreno desde hace
+          <strong>{{ site.story.trainingTime }}</strong>. {{ site.story.intro }}
+        </p>
+        <p class="body">{{ site.story.transformation }}</p>
+        <dl class="stats">
+          @for (s of site.story.stats; track s.label) {
+            <div class="stat">
+              <dt class="stat-label">{{ s.label }}</dt>
+              <dd class="stat-value">{{ s.value }}</dd>
+            </div>
+          }
+        </dl>
+      </div>
+    </div>
+    <div class="container change" appReveal>
+      <p class="label">{{ site.story.changeTitle }}</p>
+      <div class="change-grid">
+        <app-media-slot class="tile" [src]="site.media.before" alt="Antes" label="Placeholder · foto antes" />
+        <app-media-slot class="tile" [src]="site.media.after" alt="Después" label="Placeholder · foto después" />
+        <app-media-slot class="tile" [src]="site.media.processVideo" alt="Video de mi proceso" icon="play" label="Placeholder · video de mi proceso" />
+      </div>
+    </div>
+  </section>
+
+  <!-- 03 PLANES -->
+  <section id="planes" class="section">
+    <div class="container stack-lg">
+      <div class="head" appReveal>
+        <p class="eyebrow">{{ site.plans.eyebrow }}</p>
+        <h2 class="h2">{{ site.plans.title }}</h2>
+        <p class="lead">{{ site.plans.lead }}</p>
+      </div>
+      <div class="plans">
+        @for (p of site.plans.items; track p.name) {
+          <article class="plan" [class.plan-featured]="p.featured" appReveal>
+            @if (p.featured) {
+              <span class="badge">{{ site.plans.featuredBadge }}</span>
+            }
+            <h3 class="plan-name">{{ p.name }}</h3>
+            <p class="plan-desc">{{ p.desc }}</p>
+            <p class="price">
+              <span class="price-value">{{ p.price }}</span>
+              <span class="price-period">{{ p.period }}</span>
+            </p>
+            <ul class="features">
+              @for (f of p.features; track f) {
+                <li>
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 12l5 5L20 7"></path></svg>
+                  {{ f }}
+                </li>
+              }
+            </ul>
+            <a [href]="planUrl(p.name)" target="_blank" rel="noopener" class="btn plan-btn" [class.btn-light]="p.featured" [class.btn-primary]="!p.featured">
+              Lo quiero<span class="sr-only"> — {{ p.name }}, por WhatsApp</span>
+            </a>
+          </article>
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA FINAL -->
+  <section class="cta">
+    <div class="cta-inner" appReveal>
+      <img src="/brand/dx-1.png" alt="" height="96" />
+      <h2 class="cta-title">{{ site.cta.title }}</h2>
+      <p class="cta-lead">{{ site.cta.lead }}</p>
+      <a [href]="greetingUrl" target="_blank" rel="noopener" class="btn btn-light">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.3 7.5L3 21l2-5.6A8.4 8.4 0 1 1 21 11.5z"></path></svg>
+        Escríbeme por WhatsApp
+      </a>
+    </div>
+  </section>
+</main>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <img src="/brand/dx-1.png" [alt]="site.brandName" height="30" />
+      <span>© {{ year }} {{ site.brandName }} · {{ site.coachName }}</span>
+    </div>
+    <div class="footer-links">
+      <a [href]="instagramUrl" target="_blank" rel="noopener">{{ instagramLabel }}</a>
+      <a [href]="greetingUrl" target="_blank" rel="noopener">WhatsApp {{ site.whatsappDisplay }}</a>
+    </div>
+  </div>
+</footer>
+
+<a [href]="greetingUrl" target="_blank" rel="noopener" class="fab" aria-label="Escribir por WhatsApp">
+  <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.3 7.5L3 21l2-5.6A8.4 8.4 0 1 1 21 11.5z"></path></svg>
+</a>
