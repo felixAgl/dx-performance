@@ -11,7 +11,7 @@
 
 /* Typography */
 .eyebrow { margin: 0; font: 500 13px var(--font-body); letter-spacing: 0.32em; text-transform: uppercase; color: var(--accent-light); }
-.h2 { margin: 0; font: 400 clamp(40px, 5.5vw, 72px) / 1 var(--font-display); }
+.h2 { margin: 0; font: 500 clamp(40px, 5.5vw, 72px) / 1 var(--font-display); }
 .lead { margin: 0; font-size: 19px; line-height: 1.6; color: rgba(244, 242, 238, 0.78); }
 .body { margin: 0; font-size: 19px; line-height: 1.7; color: rgba(244, 242, 238, 0.84); }
 .body strong { font-weight: 500; color: var(--accent-light); }
@@ -38,7 +38,7 @@
 }
 .hero-media.is-filled { position: absolute; inset: 0; z-index: 0; }
 .hero-inner { min-width: 0; position: relative; z-index: 2; max-width: 1240px; width: 100%; margin: 0 auto; padding: 120px var(--gutter) 96px; display: flex; flex-direction: column; gap: 28px; }
-.hero-title { margin: 0; font: 400 clamp(54px, 11vw, 156px) / 0.88 var(--font-display); letter-spacing: 0.01em; }
+.hero-title { margin: 0; font: 500 clamp(54px, 11vw, 156px) / 0.88 var(--font-display); letter-spacing: 0.01em; }
 .hero-lead { margin: 0; max-width: 560px; font-size: clamp(18px, 2vw, 22px); line-height: 1.55; color: rgba(244, 242, 238, 0.86); }
 
 /* 01 Discover */
@@ -53,7 +53,7 @@
 .goal[aria-pressed='true'] { background: var(--accent); border-color: var(--accent); }
 .goal-num { font: italic 400 15px var(--font-serif); color: var(--accent-light); }
 .goal[aria-pressed='true'] .goal-num { color: #fff; }
-.goal-title { font: 400 34px / 1.05 var(--font-display); }
+.goal-title { font: 500 34px / 1.05 var(--font-display); }
 .goal-desc { font-size: 16px; line-height: 1.55; color: rgba(244, 242, 238, 0.75); }
 .chip {
   cursor: pointer; min-height: 48px; padding: 12px 22px; font: 400 16px var(--font-body);
@@ -88,7 +88,7 @@
 .plan { display: flex; flex-direction: column; gap: 22px; padding: 40px 34px; background: var(--surface); border: 1px solid var(--line); }
 .plan-featured { background: var(--accent); border-color: var(--accent); }
 .badge { align-self: flex-start; background: var(--text); color: var(--accent); font: 600 12px var(--font-body); letter-spacing: 0.2em; text-transform: uppercase; padding: 6px 12px; }
-.plan-name { margin: 0; font: 400 38px / 1 var(--font-display); }
+.plan-name { margin: 0; font: 500 38px / 1 var(--font-display); }
 .plan-desc { margin: 0; font-size: 16px; line-height: 1.55; color: rgba(244, 242, 238, 0.8); }
 .price { margin: 0; display: flex; align-items: baseline; gap: 8px; }
 .price-value { font: 400 48px var(--font-display); }
@@ -102,7 +102,7 @@
 .cta { padding: 112px var(--gutter); background: linear-gradient(rgba(0, 74, 173, 0.88), rgba(0, 74, 173, 0.88)), var(--photo) center / cover; }
 .cta-inner { max-width: 960px; margin: 0 auto; display: flex; flex-direction: column; align-items: center; gap: 28px; text-align: center; }
 .cta-inner img { height: 96px; width: auto; }
-.cta-title { margin: 0; font: 400 clamp(40px, 6vw, 80px) / 1 var(--font-display); color: #fff; }
+.cta-title { margin: 0; font: 500 clamp(40px, 6vw, 80px) / 1 var(--font-display); color: #fff; }
 .cta-lead { margin: 0; font-size: 19px; line-height: 1.6; color: rgba(255, 255, 255, 0.9); max-width: 560px; }
 
 /* Footer */

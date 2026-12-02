@@ -38,7 +38,7 @@ const VIDEO_EXT = /\.(mp4|webm|mov)(\?.*)?$/i;
       background: repeating-linear-gradient(135deg, rgba(255, 255, 255, 0.03) 0 12px, rgba(255, 255, 255, 0.06) 12px 24px);
       display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px;
       color: rgba(255, 255, 255, 0.75);
-      font: 500 12px/1.4 Jost, sans-serif; letter-spacing: 0.14em; text-transform: uppercase;
+      font: 500 12px/1.4 var(--font-body); letter-spacing: 0.14em; text-transform: uppercase;
       text-align: center; padding: 16px;
     }
     .ph-chip { flex-direction: row; padding: 12px 18px; width: auto; height: auto; text-align: left; }

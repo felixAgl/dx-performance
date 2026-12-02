@@ -6,9 +6,9 @@
   --accent: #004aad;
   --accent-light: #9dbbea;
   --line: rgba(255, 255, 255, 0.16);
-  --font-display: 'IM Fell English SC', serif;
-  --font-serif: 'IM Fell English', serif;
-  --font-body: 'Jost', system-ui, sans-serif;
+  --font-display: 'EB Garamond', Garamond, serif;
+  --font-serif: 'EB Garamond', Garamond, serif;
+  --font-body: 'Merriweather', Georgia, serif; /* free stand-in for Swift (Linotype, paid) */
   --gutter: 24px;
 }
 
