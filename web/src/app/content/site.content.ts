@@ -93,8 +93,7 @@ export const SITE = {
     eyebrow: '02 — Mi historia',
     title: 'Soy Xiomara.',
     origin: 'Rionegro, Antioquia 🇨🇴',
-    // TODO(client): exact years training (copy taken from Instagram).
-    trainingTime: 'años',
+    trainingTime: '6 años',
     intro:
       'Entendí que no se trata de entrenar más, sino de entrenar mejor: con técnica, intención en cada repetición y constancia.',
     transformation:
