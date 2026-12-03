@@ -38,10 +38,9 @@ export const SITE = {
   brandName: 'DX Performance',
   coachName: 'Xiomara Rios',
 
-  // TODO(client): WhatsApp number, digits only with country code. While empty, every CTA opens an Instagram DM.
-  whatsappNumber: '',
-  // TODO(client): text shown in the footer for the WhatsApp number.
-  whatsappDisplay: '',
+  // Digits only with country code. Empty makes every CTA open an Instagram DM instead.
+  whatsappNumber: '573127381546',
+  whatsappDisplay: '+57 312 738 1546',
   instagramHandle: 'xiomara.performance',
 
   greeting: 'Hola Xiomara, quiero empezar a entrenar contigo. ¿Me cuentas más?',
