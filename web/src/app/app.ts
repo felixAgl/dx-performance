@@ -2,6 +2,7 @@ import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/c
 import { SITE } from './content/site.content';
 import { MediaSlot } from './media-slot/media-slot';
 import { Reveal } from './lib/reveal.directive';
+import { activePlans } from './lib/plans';
 import { buildIntroMessage, buildPlanMessage, buildWhatsAppUrl } from './lib/whatsapp';
 
 // ponytail: Instagram DM until the client sends a WhatsApp number.
@@ -16,6 +17,7 @@ const DM_URL = `https://ig.me/m/${SITE.instagramHandle}`;
 })
 export class App {
   protected readonly site = SITE;
+  protected readonly plans = activePlans(SITE.plans.items);
   protected readonly year = new Date().getFullYear();
 
   protected readonly goalId = signal<string>(SITE.discover.defaultGoalId);

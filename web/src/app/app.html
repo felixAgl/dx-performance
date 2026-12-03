@@ -119,7 +119,7 @@
         <p class="lead">{{ site.plans.lead }}</p>
       </div>
       <div class="plans">
-        @for (p of site.plans.items; track p.name) {
+        @for (p of plans; track p.name) {
           <article class="plan" [class.plan-featured]="p.featured" appReveal>
             @if (p.featured) {
               <span class="badge">{{ site.plans.featuredBadge }}</span>

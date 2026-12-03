@@ -26,6 +26,8 @@ export interface Plan {
   price: string;
   period: string;
   featured?: boolean;
+  /** ISO date-time; the plan is hidden from this moment on (checked in the browser, no redeploy needed). */
+  availableUntil?: string;
   features: string[];
 }
 
@@ -141,6 +143,8 @@ export const SITE = {
         price: '$90 USD',
         period: 'inscripción',
         featured: true,
+        // Hidden automatically once enrollment closes (Colombia time).
+        availableUntil: '2026-12-18T00:00:00-05:00',
         features: [
           'Plan de entrenamiento personalizado',
           'Plan de nutrición y suplementación',
