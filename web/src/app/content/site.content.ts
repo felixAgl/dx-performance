@@ -38,17 +38,16 @@ export const SITE = {
   brandName: 'DX Performance',
   coachName: 'Xiomara Rios',
 
-  // TODO(client): real WhatsApp number, digits only with country code (no "+", spaces or dashes).
-  whatsappNumber: '570000000000',
+  // TODO(client): WhatsApp number, digits only with country code. While empty, every CTA opens an Instagram DM.
+  whatsappNumber: '',
   // TODO(client): text shown in the footer for the WhatsApp number.
-  whatsappDisplay: '[NÚMERO]',
-  // TODO(client): Instagram handle without "@". Empty keeps the visible placeholder.
-  instagramHandle: '',
+  whatsappDisplay: '',
+  instagramHandle: 'xiomara.performance',
 
   greeting: 'Hola Xiomara, quiero empezar a entrenar contigo. ¿Me cuentas más?',
 
   hero: {
-    eyebrow: 'Fitness Coach · Online y presencial',
+    eyebrow: 'Personal Trainer · Rionegro, Antioquia',
     lead: 'Entrenamiento con intención y disciplina. Un plan hecho para tu cuerpo, tu objetivo y tu ritmo — y yo acompañándote en cada paso.',
   },
 
@@ -94,20 +93,17 @@ export const SITE = {
   story: {
     eyebrow: '02 — Mi historia',
     title: 'Soy Xiomara.',
-    // TODO(client): where she is from.
-    origin: '[CIUDAD, PAÍS]',
-    // TODO(client): how long she has been training.
-    trainingTime: '[X AÑOS]',
-    // TODO(client): how she started: what took her to the gym and what changed.
-    intro: '[Cómo empezaste: qué te llevó al gimnasio y qué cambió en ti.]',
-    // TODO(client): her physical transformation story.
+    origin: 'Rionegro, Antioquia 🇨🇴',
+    // TODO(client): exact years training (copy taken from Instagram).
+    trainingTime: 'años',
+    intro:
+      'Entendí que no se trata de entrenar más, sino de entrenar mejor: con técnica, intención en cada repetición y constancia.',
     transformation:
-      '[Tu transformación física: de dónde partiste, qué te costó y qué aprendiste. Esto es lo que hoy enseño a mis alumnas.]',
-    // TODO(client): real numbers.
+      'Mi cambio no fue solo físico. Trabajo mente, cuerpo y alimentación porque la transformación empieza desde adentro. Hoy acompaño procesos 1:1, de cerca y enfocados en resultados reales.',
     stats: [
-      { value: '[X]', label: 'Años entrenando' },
-      { value: '[X]', label: 'Alumnas' },
-      { value: '[X]', label: 'Certificaciones' },
+      { value: '1:1', label: 'Procesos personalizados' },
+      { value: '3', label: 'Pilares: mente · cuerpo · alimentación' },
+      { value: '60', label: 'Días · Reto Pro Max' },
     ] as Stat[],
     changeTitle: 'Mi cambio físico',
   },
@@ -118,16 +114,12 @@ export const SITE = {
    * Put files in `web/public/media/` and reference them as '/media/<file>'.
    */
   media: {
-    // TODO(client): background reel for the hero (10–15 s, .mp4).
-    heroVideo: '',
-    // TODO(client): vertical 4:5 portrait of Xiomara.
-    portrait: '',
-    // TODO(client): "before" photo.
-    before: '',
-    // TODO(client): "after" photo.
-    after: '',
-    // TODO(client): video of her process (.mp4).
-    processVideo: '',
+    heroVideo: 'media/hero.mp4',
+    portrait: 'media/retrato.jpg',
+    // TODO(client): confirm before/after pair (taken from Instagram, 2022 vs 2026).
+    before: 'media/antes.jpg',
+    after: 'media/despues.jpg',
+    processVideo: 'media/proceso.mp4',
   },
 
   /** Section 03 — plans. */
@@ -138,35 +130,33 @@ export const SITE = {
     featuredBadge: 'Más elegido',
     items: [
       {
-        name: 'Plan Inicio',
-        // TODO(client): plan description, price and benefits.
-        desc: '[Para quien empieza: rutina base y guía de técnica.]',
-        price: '[PRECIO]',
-        period: '/ mes',
-        features: ['Rutina personalizada', 'Guía de técnica en video', 'Seguimiento mensual', '[BENEFICIO]'],
+        name: 'Entrenamiento 1:1',
+        // TODO(client): price.
+        desc: 'Sesiones personalizadas conmigo, con técnica, intención y un plan diseñado para ti.',
+        price: 'Consultar',
+        period: '',
+        features: ['Rutina 100% personalizada', 'Corrección de técnica en cada sesión', 'Seguimiento constante'],
       },
       {
-        name: 'Plan Transformación',
-        // TODO(client): plan description, price and benefits.
-        desc: '[Mi plan más completo para un cambio visible.]',
-        price: '[PRECIO]',
-        period: '/ mes',
+        name: 'Reto 60 Días Pro Max',
+        desc: 'Del 17 de diciembre al 17 de febrero. Cupos limitados.',
+        price: '$90 USD',
+        period: 'inscripción',
         featured: true,
         features: [
-          'Rutina + plan de alimentación',
-          'Ajustes cada 2 semanas',
-          'Soporte por WhatsApp',
-          'Check-in de progreso',
-          '[BENEFICIO]',
+          'Plan de entrenamiento personalizado',
+          'Plan de nutrición y suplementación',
+          'Acompañamiento los 60 días',
+          'Premio a la transformación más significativa',
         ],
       },
       {
-        name: 'Plan Élite 1:1',
-        // TODO(client): plan description, price and benefits.
-        desc: '[Acompañamiento total, presencial u online.]',
-        price: '[PRECIO]',
-        period: '/ mes',
-        features: ['Sesiones 1:1', 'Plan integral a medida', 'Soporte prioritario', '[BENEFICIO]'],
+        name: 'Proceso integral',
+        // TODO(client): price.
+        desc: 'Mente, cuerpo y alimentación: el proceso completo para un cambio desde adentro.',
+        price: 'Consultar',
+        period: '',
+        features: ['Entrenamiento personalizado', 'Plan de alimentación', 'Check-ins de progreso', 'Soporte directo'],
       },
     ] as Plan[],
   },

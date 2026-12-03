@@ -20,4 +20,9 @@ describe('whatsapp link builder', () => {
   it('builds the plan message', () => {
     expect(buildPlanMessage('Plan Inicio')).toBe('Hola Xiomara, me interesa el Plan Inicio. ¿Me cuentas más?');
   });
+
+  it('falls back when the number is empty', () => {
+    expect(buildWhatsAppUrl('', 'Hola', 'https://ig.me/m/x')).toBe('https://ig.me/m/x');
+    expect(buildWhatsAppUrl('57300', 'Hola', 'https://ig.me/m/x')).toBe('https://wa.me/57300?text=Hola');
+  });
 });

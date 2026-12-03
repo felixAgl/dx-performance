@@ -4,6 +4,9 @@ import { MediaSlot } from './media-slot/media-slot';
 import { Reveal } from './lib/reveal.directive';
 import { buildIntroMessage, buildPlanMessage, buildWhatsAppUrl } from './lib/whatsapp';
 
+// ponytail: Instagram DM until the client sends a WhatsApp number.
+const DM_URL = `https://ig.me/m/${SITE.instagramHandle}`;
+
 @Component({
   selector: 'app-root',
   imports: [MediaSlot, Reveal],
@@ -34,8 +37,8 @@ export class App {
       name: this.name(),
     }),
   );
-  protected readonly introUrl = computed(() => buildWhatsAppUrl(SITE.whatsappNumber, this.introMessage()));
-  protected readonly greetingUrl = buildWhatsAppUrl(SITE.whatsappNumber, SITE.greeting);
+  protected readonly introUrl = computed(() => buildWhatsAppUrl(SITE.whatsappNumber, this.introMessage(), DM_URL));
+  protected readonly greetingUrl = buildWhatsAppUrl(SITE.whatsappNumber, SITE.greeting, DM_URL);
 
   protected readonly instagramLabel = SITE.instagramHandle
     ? `Instagram @${SITE.instagramHandle}`
@@ -43,7 +46,7 @@ export class App {
   protected readonly instagramUrl = `https://instagram.com/${SITE.instagramHandle}`;
 
   protected planUrl(planName: string): string {
-    return buildWhatsAppUrl(SITE.whatsappNumber, buildPlanMessage(planName));
+    return buildWhatsAppUrl(SITE.whatsappNumber, buildPlanMessage(planName), DM_URL);
   }
 
   protected onName(event: Event): void {

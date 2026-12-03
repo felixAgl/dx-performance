@@ -1,6 +1,10 @@
-/** Builds a wa.me deep link. Non-digit characters in the number are stripped. */
-export function buildWhatsAppUrl(number: string, message: string): string {
+/**
+ * Builds a wa.me deep link. Non-digit characters in the number are stripped.
+ * Returns `fallbackUrl` when the number has no digits and a fallback is given.
+ */
+export function buildWhatsAppUrl(number: string, message: string, fallbackUrl = ''): string {
   const digits = number.replace(/\D/g, '');
+  if (!digits && fallbackUrl) return fallbackUrl;
   return `https://wa.me/${digits}?text=${encodeURIComponent(message)}`;
 }
 

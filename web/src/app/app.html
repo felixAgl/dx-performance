@@ -170,7 +170,7 @@
     </div>
     <div class="footer-links">
       <a [href]="instagramUrl" target="_blank" rel="noopener">{{ instagramLabel }}</a>
-      <a [href]="greetingUrl" target="_blank" rel="noopener">WhatsApp {{ site.whatsappDisplay }}</a>
+      <a [href]="greetingUrl" target="_blank" rel="noopener">{{ site.whatsappDisplay ? 'WhatsApp ' + site.whatsappDisplay : 'Escríbeme' }}</a>
     </div>
   </div>
 </footer>
